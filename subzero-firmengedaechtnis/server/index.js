@@ -5,6 +5,7 @@ import multer from 'multer';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
 import JSZip from 'jszip';
 import { db, UPLOAD_DIR, ROOT, protokolliere, transaktion } from './db.js';
 import {
@@ -776,6 +777,10 @@ starteAutomatischeSicherung();
 const server = app.listen(PORT, () => {
   const ki = KI_INFO();
   console.log(`SUB ZERO Firmengedächtnis läuft auf http://localhost:${server.address().port}  (KI: ${ki.aktiv ? ki.modell : 'aus – Suchmodus'})`);
+  const port = server.address().port;
+  const lan = Object.values(os.networkInterfaces()).flat()
+    .filter((a) => a && a.family === 'IPv4' && !a.internal).map((a) => `http://${a.address}:${port}`);
+  if (lan.length) console.log(`Auf dem Handy (gleiches WLAN) öffnen: ${lan.join('  oder  ')}`);
 });
 
 export { app, server, bereicheVon };

@@ -179,3 +179,8 @@ waren nicht angebunden. Deshalb:
   Durchwahlen. Bitte prüfen, ergänzen und ehemalige Mitarbeiter als ausgeschieden markieren.
 * Offene Punkte sind schon angelegt, u. a. zwei **Widersprüche** (Notdienstnummer …444 80 vs. …444 8 in den Signaturen,
   Einzugsgebiet) und der Hinweis, den Obsidian-Vault zu importieren.
+
+## Auf dem Handy nutzen
+
+- **Zum Ausprobieren (Büro-WLAN):** Firmengedächtnis am PC starten. Im Startfenster steht „Auf dem Handy (gleiches WLAN) öffnen: http://192.168.…:3000“. Diese Adresse auf dem Handy im Browser eingeben. Fragt Windows nach der Firewall, „Private Netzwerke“ zulassen. Der PC muss dabei laufen.
+- **Als App auf dem Startbildschirm, auch unterwegs:** geht erst mit dem Server und HTTPS (siehe INBETRIEBNAHME.md). Danach im Browser „Zum Startbildschirm hinzufügen“ (iPhone: Teilen-Symbol, Android: Menü ⋮).
