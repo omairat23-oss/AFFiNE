@@ -164,7 +164,17 @@ window.addEventListener('hashchange', route);
 
 // ---------------------------------------------------------------- Seite: Fragen (Chat)
 const chatSpeicher = []; // bleibt beim Seitenwechsel erhalten
-const BEISPIELE = ['Wie lautet die Notdienstnummer?', 'Wer ist für Mahnungen zuständig?', 'Durchwahl von Björn Oberzier', 'Was mache ich mit Parkbelegen?', 'Welche Hersteller verbauen wir?', 'Machen wir mobile Klimageräte?'];
+function beispiele() {
+  const r = ich.rechte || [];
+  return [
+    'Wann ist mein nächster Termin?',
+    r.includes('abwesenheiten') && 'Wer hat heute Urlaub?',
+    r.includes('abwesenheiten') && 'Wer ist heute im Büro?',
+    'Wie lautet die Notdienstnummer?', 'Wer ist für Mahnungen zuständig?', 'Durchwahl von Björn Oberzier',
+    r.includes('angebote') && 'Gibt es ein Angebot für die Musterbäckerei?',
+    'Was mache ich mit Parkbelegen?', 'Machen wir mobile Klimageräte?',
+  ].filter(Boolean);
+}
 
 function seiteFragen() {
   inhalt.innerHTML = `
@@ -174,7 +184,7 @@ function seiteFragen() {
           <h1>Hallo ${esc(ich.vorname)}, was möchten Sie wissen?</h1>
           <p class="leise">Fragen Sie einfach drauflos – wie bei einem Kollegen im Büro.<br>
           Ich antworte nur mit dem, was die Geschäftsführung freigegeben hat. Weiß ich etwas nicht, gebe ich die Frage weiter.</p>
-          <div class="vorschlaege">${BEISPIELE.map((b) => `<button class="knopf" data-beispiel="${esc(b)}">${esc(b)}</button>`).join('')}</div>
+          <div class="vorschlaege">${beispiele().map((b) => `<button class="knopf" data-beispiel="${esc(b)}">${esc(b)}</button>`).join('')}</div>
           ${ich.ki.aktiv ? '' : '<p class="leise" style="margin-top:1rem">Hinweis: Die KI ist nicht eingerichtet – es werden passende Textstellen angezeigt (Suchmodus).</p>'}
         </div>
       </div>
@@ -463,9 +473,16 @@ async function seiteTeam() {
 }
 
 // ---------------------------------------------------------------- Seite: Meine Fragen
+const ANFRAGE_STATUS = { neu: 'Neu – wartet auf Taifun', in_arbeit: 'In Arbeit', erstellt: 'Angebot erstellt', abgelehnt: 'Abgelehnt' };
 async function seiteMeine() {
-  const liste = await api('/api/meine-fragen');
+  const [liste, anfragen] = await Promise.all([api('/api/meine-fragen'), api('/api/meine-angebotsanfragen')]);
   inhalt.innerHTML = `
+    ${anfragen.length ? `<div class="seitenkopf"><div><h1>Meine Angebotsanfragen</h1></div></div>
+    ${anfragen.map((a) => `<div class="karte punkt">
+        <div class="marken"><span class="etikett ${a.status === 'erstellt' ? 'freigegeben' : a.status === 'abgelehnt' ? 'archiviert' : 'entwurf'}">${ANFRAGE_STATUS[a.status] || esc(a.status)}</span><span class="leise">Nr. ${a.id} · ${datum(a.erstellt)}</span></div>
+        <b>${esc(a.kunde_text)}</b><span class="leise">${esc(a.beschreibung)}</span>
+        ${a.taifun_nummer ? `<div>Taifun-Nummer: <b>${esc(a.taifun_nummer)}</b></div>` : ''}${a.rueckmeldung ? `<div>${esc(a.rueckmeldung)}</div>` : ''}
+      </div>`).join('')}` : ''}
     <div class="seitenkopf"><div><h1>Meine Fragen & Meldungen</h1><p class="leise">Fragen, die der Chatbot nicht beantworten konnte, und Ihre Fehlermeldungen.</p></div></div>
     ${liste.length ? liste.map((f) => `
       <div class="karte punkt">
@@ -481,13 +498,13 @@ let verwaltungsReiter = 'uebersicht';
 async function seiteVerwaltung(rest) {
   if (!istAdmin()) { location.hash = '#/fragen'; return; }
   if (rest?.[0]) verwaltungsReiter = rest[0];
-  const REITER = { uebersicht: 'Übersicht', punkte: 'Offene Punkte', freigaben: 'Freigaben', mitarbeiter: 'Mitarbeiter & Zugänge', import: 'Import & Export', verlauf: 'Chat-Verlauf' };
+  const REITER = { uebersicht: 'Übersicht', punkte: 'Offene Punkte', freigaben: 'Freigaben', mitarbeiter: 'Mitarbeiter & Zugänge', import: 'Import & Export', taifun: 'Taifun', verlauf: 'Chat-Verlauf' };
   inhalt.innerHTML = `
     <div class="seitenkopf"><div><h1>Verwaltung</h1><p class="leise">Nur für die Geschäftsführung.</p></div></div>
     <div class="reiter">${Object.entries(REITER).map(([k, v]) => `<button data-reiter="${k}" class="${k === verwaltungsReiter ? 'aktiv' : ''}">${v}</button>`).join('')}</div>
     <div id="vinhalt"></div>`;
   $$('[data-reiter]').forEach((b) => (b.onclick = () => { location.hash = `#/verwaltung/${b.dataset.reiter}`; }));
-  const fn = { uebersicht: vUebersicht, punkte: vPunkte, freigaben: vFreigaben, mitarbeiter: vMitarbeiter, import: vImport, verlauf: vVerlauf }[verwaltungsReiter] || vUebersicht;
+  const fn = { uebersicht: vUebersicht, punkte: vPunkte, freigaben: vFreigaben, mitarbeiter: vMitarbeiter, import: vImport, taifun: vTaifun, verlauf: vVerlauf }[verwaltungsReiter] || vUebersicht;
   await fn($('#vinhalt'));
 }
 
@@ -602,15 +619,17 @@ async function vMitarbeiter(el) {
         <td>${m.zugang_aktiv ? `✅ ${esc(m.login)}<br><span class="leise">${esc(m.rolle)} · ${m.rolle === 'admin' ? 'alle Bereiche' : esc(['allgemein', ...m.bereiche].map(bereichName).join(', '))}</span>` : '<span class="leise">kein Zugang</span>'}</td>
         <td><button class="knopf klein" data-bearb="${m.id}">Bearbeiten</button></td>
       </tr>`).join('');
-    $$('[data-bearb]', el).forEach((b) => (b.onclick = () => mitarbeiterDialog(liste.find((m) => m.id === Number(b.dataset.bearb)), () => vMitarbeiter(el))));
+    $$('[data-bearb]', el).forEach((b) => (b.onclick = () => mitarbeiterDialog(liste.find((m) => m.id === Number(b.dataset.bearb)), () => vMitarbeiter(el), liste).catch((e) => melde(e.message, true))));
   };
   $('#msuche').oninput = zeichnen;
-  $('#mneu').onclick = () => mitarbeiterDialog(null, () => vMitarbeiter(el));
+  $('#mneu').onclick = () => mitarbeiterDialog(null, () => vMitarbeiter(el), liste).catch((e) => melde(e.message, true));
   zeichnen();
 }
 
-function mitarbeiterDialog(m, fertig) {
-  const v = m || { vorname: '', nachname: '', position: '', abteilung: 'Technik', zustaendigkeiten: '', telefon: '', mobil: '', email: '', extern_id: '', login: '', rolle: 'mitarbeiter', zugang_aktiv: 0, bereiche: [], geprueft: 1, status: 'aktiv' };
+let rechteListe = null;
+async function mitarbeiterDialog(m, fertig, alle = []) {
+  rechteListe ||= await api('/api/admin/rechte');
+  const v = m || { vorname: '', nachname: '', position: '', abteilung: 'Technik', zustaendigkeiten: '', telefon: '', mobil: '', email: '', extern_id: '', login: '', rolle: 'mitarbeiter', zugang_aktiv: 0, bereiche: [], rechte: ['abwesenheiten'], geprueft: 1, status: 'aktiv', vertretung_id: null };
   const vorschlagLogin = (vn, nn) => `${vn}.${nn}`.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z.]/g, '');
   dialog(`${kopfDialog(m ? `${m.vorname} ${m.nachname}` : 'Mitarbeiter anlegen')}
     <form class="formular" id="mform">
@@ -621,6 +640,7 @@ function mitarbeiterDialog(m, fertig) {
       <label>Zuständig für (wird im Chat gefunden)<input name="zustaendigkeiten" value="${esc(v.zustaendigkeiten)}" placeholder="z. B. Rechnungen, Mahnwesen, Terminplanung Monteure"></label>
       <div class="reihe"><label>Durchwahl<input name="telefon" value="${esc(v.telefon)}" placeholder="02203 368 0 444 xx"></label><label>Diensthandy<input name="mobil" value="${esc(v.mobil)}"></label></div>
       <div class="reihe"><label>E-Mail<input name="email" type="email" value="${esc(v.email)}"></label><label>Personalnummer (Taifun)<input name="extern_id" value="${esc(v.extern_id || '')}"></label></div>
+      <label>Vertretung (wer übernimmt bei Abwesenheit?)<select name="vertretung_id"><option value="">– keine –</option>${alle.filter((x) => x.status === 'aktiv' && x.id !== m?.id).map((x) => `<option value="${x.id}" ${x.id === v.vertretung_id ? 'selected' : ''}>${esc(x.vorname)} ${esc(x.nachname)}</option>`).join('')}</select></label>
       <label class="haken"><input type="checkbox" name="geprueft" ${v.geprueft ? 'checked' : ''}> Angaben geprüft</label>
       <h3 style="margin:.6rem 0 0">Zugang zum Firmengedächtnis</h3>
       <div class="reihe">
@@ -634,6 +654,10 @@ function mitarbeiterDialog(m, fertig) {
       <fieldset class="karte" style="padding:.6rem .8rem"><legend class="leise">Freigegebene Bereiche („Allgemein“ hat jeder)</legend>
         ${bereiche.filter((b) => b.schluessel !== 'allgemein').map((b) => `<label class="haken"><input type="checkbox" name="bereich" value="${esc(b.schluessel)}" ${v.bereiche?.includes(b.schluessel) ? 'checked' : ''}> ${esc(b.name)}</label>`).join('')}
       </fieldset>
+      <fieldset class="karte" style="padding:.6rem .8rem"><legend class="leise">Taifun-Daten (eigene Termine sieht jeder; Admin sieht alles)</legend>
+        ${Object.entries(rechteListe).map(([k, t]) => `<label class="haken"><input type="checkbox" name="recht" value="${k}" ${v.rechte?.includes(k) ? 'checked' : ''}> ${esc(t)}</label>`).join('')}
+        <div class="reihe" style="margin-top:.4rem"><button type="button" class="knopf klein" data-vorlage="monteur">Vorlage Monteur</button><button type="button" class="knopf klein" data-vorlage="buero">Vorlage Büro</button></div>
+      </fieldset>
       <div class="reihe">
         <button class="knopf primaer">Speichern</button>
         ${m?.login ? '<button type="button" class="knopf" id="mpw">Passwort zurücksetzen</button>' : ''}
@@ -642,11 +666,13 @@ function mitarbeiterDialog(m, fertig) {
       </div>
     </form>`, (d) => {
     const loginFeld = $('[name=login]', d);
+    const VORLAGEN = { monteur: ['abwesenheiten'], buero: ['abwesenheiten', 'termine_alle', 'kunden', 'angebote', 'angebote_erstellen'] };
+    $$('[data-vorlage]', d).forEach((b) => (b.onclick = () => $$('[name=recht]', d).forEach((c) => (c.checked = VORLAGEN[b.dataset.vorlage].includes(c.value)))));
     $('[name=zugang_aktiv]', d).onchange = (e) => { if (e.target.checked && !loginFeld.value) loginFeld.value = vorschlagLogin($('[name=vorname]', d).value, $('[name=nachname]', d).value); };
     const speichern = async (extra = {}) => {
       const f = new FormData($('#mform', d));
-      const body = Object.fromEntries([...f.entries()].filter(([k]) => k !== 'bereich'));
-      Object.assign(body, { geprueft: f.has('geprueft'), zugang_aktiv: f.has('zugang_aktiv'), bereiche: f.getAll('bereich'), ...extra });
+      const body = Object.fromEntries([...f.entries()].filter(([k]) => k !== 'bereich' && k !== 'recht'));
+      Object.assign(body, { geprueft: f.has('geprueft'), zugang_aktiv: f.has('zugang_aktiv'), bereiche: f.getAll('bereich'), rechte: f.getAll('recht'), vertretung_id: f.get('vertretung_id') || null, ...extra });
       const r = m ? await api(`/api/admin/mitarbeiter/${m.id}`, { method: 'PUT', body }) : await api('/api/admin/mitarbeiter', { method: 'POST', body });
       if (r.neues_passwort) zeigePasswort(body.login, r.neues_passwort, fertig);
       else { schliesseDialog(); melde('Gespeichert.'); fertig(); }
@@ -717,6 +743,40 @@ async function vImport(el) {
     $('#csvbericht').innerHTML = `<div class="hinweisbox">Neu: ${r.neu.length} ${r.neu.length ? '(' + esc(r.neu.join(', ')) + ')' : ''}<br>Geändert: ${r.geaendert.length}<br>Ausgeschieden: ${r.ausgeschieden.length} ${r.ausgeschieden.length ? '(' + esc(r.ausgeschieden.join(', ')) + ')' : ''}<br>Unverändert: ${r.unveraendert}${r.fehler.length ? '<br>Hinweise: ' + esc(r.fehler.join(' | ')) : ''}</div>`;
     ladeZaehler();
   });
+}
+
+async function vTaifun(el) {
+  const t = await api('/api/admin/taifun');
+  const NAMEN = { mitarbeiter: 'Mitarbeiter', termine: 'Termine', abwesenheiten: 'Urlaub & Abwesenheiten', kunden: 'Kunden', angebote: 'Angebote' };
+  const zeit = (z) => (z ? new Date(z.replace(' ', 'T') + 'Z').toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '–');
+  el.innerHTML = `
+    <div class="karte">
+      <h2 style="margin-top:0">Verbindung</h2>
+      ${t.demo ? '<div class="hinweisbox">Es laufen <b>Demo-Daten</b> (erfundene Termine, Kunden, Angebote zum Üben). Sobald n8n echte Daten aus Taifun schickt, werden sie hier ersetzt.</div>' : ''}
+      <p>Schnittstelle: ${t.schnittstelle_aktiv ? '<span class="status-ki punkt-gruen">eingerichtet</span>' : '<span class="status-ki punkt-gelb">noch kein API_SCHLUESSEL gesetzt</span> – siehe TAIFUN.md'}</p>
+      <div class="tabelle-huelle"><table class="tabelle"><thead><tr><th>Daten</th><th>Letzter Abgleich</th><th>Quelle</th><th>Datensätze</th></tr></thead><tbody>
+        ${Object.keys(NAMEN).map((k) => { const a = t.abgleiche.find((x) => x.typ === k); return `<tr><td>${NAMEN[k]}</td><td>${zeit(a?.zeit)}</td><td>${esc(a?.quelle || '–')}</td><td>${t.anzahl[k] ?? a?.anzahl ?? '–'}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      ${t.demo_modus ? '<div class="reihe" style="margin-top:.8rem"><button class="knopf" id="demoneu">Demo-Daten neu erzeugen (rund um heute)</button></div>' : ''}
+    </div>
+    <h2>Angebotsanfragen aus dem Chat</h2>
+    ${t.anfragen.length ? t.anfragen.map((a) => `
+      <div class="karte punkt" data-id="${a.id}">
+        <div class="marken"><span class="etikett ${a.status === 'erstellt' ? 'freigegeben' : a.status === 'abgelehnt' ? 'archiviert' : 'entwurf'}">${ANFRAGE_STATUS[a.status] || esc(a.status)}</span><span class="leise">Nr. ${a.id} · ${datum(a.erstellt)} · ${esc(a.von || '')}</span></div>
+        <b>${esc(a.kunde_text)}</b><div class="kontext">${esc(a.beschreibung)}</div>
+        <form class="formular reihe anfrageform">
+          <label>Status<select name="status">${Object.entries(ANFRAGE_STATUS).map(([k, v]) => `<option value="${k}" ${k === a.status ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+          <label>Taifun-Nummer<input name="taifun_nummer" value="${esc(a.taifun_nummer || '')}"></label>
+          <label>Rückmeldung an ${esc(a.von || 'Mitarbeiter')}<input name="rueckmeldung" value="${esc(a.rueckmeldung || '')}"></label>
+          <button class="knopf klein primaer">Speichern</button>
+        </form>
+      </div>`).join('') : '<p class="leer">Noch keine Angebotsanfragen. Mitarbeiter mit Freigabe können im Chat schreiben: „Erstelle ein Angebot für Firma X über …“</p>'}`;
+  if ($('#demoneu', el)) $('#demoneu', el).onclick = versuche(async () => { await api('/api/admin/taifun/demo', { method: 'POST' }); melde('Demo-Daten neu erzeugt.'); vTaifun(el); });
+  $$('.anfrageform', el).forEach((f) => (f.onsubmit = versuche(async (e) => {
+    e.preventDefault();
+    await api(`/api/admin/angebotsanfragen/${f.closest('[data-id]').dataset.id}`, { method: 'POST', body: Object.fromEntries(new FormData(f)) });
+    melde('Gespeichert.');
+  })));
 }
 
 async function vVerlauf(el) {

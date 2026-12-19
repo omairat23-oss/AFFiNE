@@ -160,6 +160,102 @@ CREATE VIRTUAL TABLE IF NOT EXISTS suchindex USING fts5(
 );
 `);
 
+// ---------------------------------------------------------------------------
+// Taifun-Daten (werden von n8n über /api/schnittstelle/* geliefert, nie im Chat verändert)
+// ---------------------------------------------------------------------------
+db.exec(`
+CREATE TABLE IF NOT EXISTS termine (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  extern_id     TEXT UNIQUE,              -- Termin-ID aus Taifun (bei mehreren Monteuren: ID#Personalnummer)
+  mitarbeiter_id INTEGER REFERENCES mitarbeiter(id) ON DELETE CASCADE,
+  beginn        TEXT NOT NULL,            -- Ortszeit Köln, "JJJJ-MM-TTTHH:MM"
+  ende          TEXT,
+  ganztags      INTEGER NOT NULL DEFAULT 0,
+  titel         TEXT DEFAULT '',
+  kunde         TEXT DEFAULT '',
+  adresse       TEXT DEFAULT '',
+  ansprechpartner TEXT DEFAULT '',
+  telefon       TEXT DEFAULT '',
+  auftrag       TEXT DEFAULT '',          -- Auftrags-/Belegnummer
+  art           TEXT DEFAULT '',          -- Wartung, Montage, Störung, Besichtigung …
+  notiz         TEXT DEFAULT '',
+  quelle        TEXT NOT NULL DEFAULT 'taifun',
+  aktualisiert  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS termine_zeit ON termine (beginn);
+
+-- Abwesenheiten: Grund wird bewusst nur grob gespeichert (urlaub | abwesend | schulung | homeoffice).
+-- Krankheit wird NIE als solche gespeichert oder angezeigt, sondern nur als "abwesend".
+CREATE TABLE IF NOT EXISTS abwesenheiten (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  extern_id     TEXT UNIQUE,
+  mitarbeiter_id INTEGER NOT NULL REFERENCES mitarbeiter(id) ON DELETE CASCADE,
+  von           TEXT NOT NULL,            -- JJJJ-MM-TT
+  bis           TEXT NOT NULL,
+  art           TEXT NOT NULL DEFAULT 'abwesend',
+  vertretung_id INTEGER REFERENCES mitarbeiter(id) ON DELETE SET NULL,
+  quelle        TEXT NOT NULL DEFAULT 'taifun',
+  aktualisiert  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS kunden (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  extern_id     TEXT UNIQUE,              -- Kundennummer aus Taifun
+  name          TEXT NOT NULL,
+  strasse       TEXT DEFAULT '', plz TEXT DEFAULT '', ort TEXT DEFAULT '',
+  telefon       TEXT DEFAULT '', email TEXT DEFAULT '', ansprechpartner TEXT DEFAULT '',
+  notiz         TEXT DEFAULT '',
+  quelle        TEXT NOT NULL DEFAULT 'taifun',
+  aktualisiert  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS angebote (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  extern_id     TEXT UNIQUE,
+  nummer        TEXT DEFAULT '',
+  kunde_id      INTEGER REFERENCES kunden(id) ON DELETE SET NULL,
+  kunde_name    TEXT DEFAULT '',
+  titel         TEXT DEFAULT '',
+  datum         TEXT DEFAULT '',
+  betrag_netto  REAL,
+  status        TEXT DEFAULT '',          -- offen, angenommen, abgelehnt …
+  bearbeiter    TEXT DEFAULT '',
+  quelle        TEXT NOT NULL DEFAULT 'taifun',
+  aktualisiert  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- "Erstelle mir ein Angebot für …" – wird an n8n/Taifun übergeben, Rückmeldung kommt über die Schnittstelle.
+CREATE TABLE IF NOT EXISTS angebotsanfragen (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  kunde_id      INTEGER REFERENCES kunden(id) ON DELETE SET NULL,
+  kunde_text    TEXT DEFAULT '',
+  beschreibung  TEXT NOT NULL,
+  status        TEXT NOT NULL DEFAULT 'neu',  -- neu | in_arbeit | erstellt | abgelehnt
+  erstellt_von  INTEGER REFERENCES mitarbeiter(id) ON DELETE SET NULL,
+  taifun_nummer TEXT DEFAULT '',
+  rueckmeldung  TEXT DEFAULT '',
+  erstellt      TEXT NOT NULL DEFAULT (datetime('now')),
+  aktualisiert  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Rechte für Taifun-Daten (zusätzlich zu den Bereichen): termine_alle, abwesenheiten, kunden, angebote …
+CREATE TABLE IF NOT EXISTS mitarbeiter_rechte (
+  mitarbeiter_id INTEGER NOT NULL REFERENCES mitarbeiter(id) ON DELETE CASCADE,
+  recht          TEXT NOT NULL,
+  PRIMARY KEY (mitarbeiter_id, recht)
+);
+
+CREATE TABLE IF NOT EXISTS abgleiche (
+  typ    TEXT PRIMARY KEY,                -- mitarbeiter, termine, abwesenheiten, kunden, angebote
+  zeit   TEXT NOT NULL,
+  anzahl INTEGER NOT NULL DEFAULT 0,
+  quelle TEXT DEFAULT ''
+);
+`);
+// Spalten, die nach der ersten Version dazugekommen sind (bestehende Datenbanken ergänzen)
+const spalten = db.prepare('PRAGMA table_info(mitarbeiter)').all().map((s) => s.name);
+if (!spalten.includes('vertretung_id')) db.exec('ALTER TABLE mitarbeiter ADD COLUMN vertretung_id INTEGER REFERENCES mitarbeiter(id) ON DELETE SET NULL');
+
 export function protokolliere(mitarbeiterId, aktion, details = '') {
   db.prepare('INSERT INTO protokoll (mitarbeiter_id, aktion, details) VALUES (?, ?, ?)')
     .run(mitarbeiterId ?? null, aktion, typeof details === 'string' ? details : JSON.stringify(details));

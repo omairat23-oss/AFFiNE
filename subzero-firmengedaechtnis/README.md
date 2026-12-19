@@ -10,7 +10,10 @@ eigenen App ausgebaut werden. Die Schnittstelle (`/api/...`) bleibt dabei diesel
 
 ---
 
-**Für den echten Betrieb: siehe [INBETRIEBNAHME.md](INBETRIEBNAHME.md) (Schritt-für-Schritt-Checkliste).**
+**Wichtige Dateien:** [STATUS.md](STATUS.md) (was fertig ist, was noch gebraucht wird) · [INBETRIEBNAHME.md](INBETRIEBNAHME.md)
+(Checkliste für den echten Betrieb) · [TAIFUN.md](TAIFUN.md) (Termine, Urlaub, Vertretungen, Kunden, Angebote aus Taifun).
+
+**Schnell ausprobieren unter Windows:** Node.js 22 installieren, Ordner entpacken, `Start-Firmengedaechtnis.bat` doppelklicken.
 
 ## 1. Starten
 
@@ -100,6 +103,9 @@ Das Telefonbuch (Name, Position, Durchwahl, dienstliche E-Mail, Zuständigkeiten
 
 ## 6. Schnittstellen für Taifun und n8n
 
+Die vollständige Beschreibung (Termine, Abwesenheiten, Kunden, Angebote, Angebotsanfragen) steht in [TAIFUN.md](TAIFUN.md).
+Hier das Wichtigste zum Mitarbeiterabgleich:
+
 `API_SCHLUESSEL` (mind. 16 Zeichen) in `.env` setzen. Aufrufe brauchen den Header `X-Api-Schluessel`.
 
 **Mitarbeiterabgleich**, z. B. nächtlich per n8n aus Taifun:
@@ -149,6 +155,8 @@ server/
   auth.js      Anmeldung, Rollen, Bereiche
   suche.js     Volltextsuche (FTS5) mit deutscher Wortstamm- und Synonym-Erkennung
   ki.js        Antworten mit Claude (nur aus Quellen) + Suchmodus
+  taifun.js    Taifun-Daten: Abgleich, Rechte, Live-Antworten (Termine, Urlaub, Angebote …), Demo-Daten
+  sicherung.js tägliche Datensicherung
   importer.js  PDF/Word-Text, Obsidian-Notizen, Mitarbeiterabgleich
   seed.js      Erstbefüllung aus seed/
 public/        Oberfläche (HTML/CSS/JS ohne Build-Schritt, PWA)

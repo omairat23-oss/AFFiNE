@@ -16,8 +16,13 @@ import { beantworte, KI_INFO } from './ki.js';
 import { textAusDatei, importiereNotiz, wissenAlsMarkdown, leseCsv, gleicheMitarbeiterAb } from './importer.js';
 import { erstbefuellungNoetig, erstbefuellung } from './seed.js';
 import { starteAutomatischeSicherung } from './sicherung.js';
+import {
+  RECHTE, rechteVon, setzeRechte, beantworteLive, angebotsanfrage, gleicheTermineAb, gleicheAbwesenheitenAb, gleicheKundenAb,
+  gleicheAngeboteAb, setzeVertretungen, abgleichStatus, erzeugeDemoDaten, demoDatenAuffrischen,
+} from './taifun.js';
 
 if (await erstbefuellungNoetig()) await erstbefuellung();
+demoDatenAuffrischen();
 
 const app = express();
 app.disable('x-powered-by');
@@ -111,7 +116,7 @@ app.get('/api/ich', (req, res) => {
     id: n.id, name: `${n.vorname} ${n.nachname}`, vorname: n.vorname, rolle: n.rolle,
     passwort_aendern: Boolean(n.passwort_aendern),
     bereiche: db.prepare(`SELECT * FROM bereiche WHERE schluessel IN (${req.bereiche.map(() => '?').join(',')})`).all(...req.bereiche),
-    ki: KI_INFO(), offene_punkte: offen, entwuerfe, neue_antworten: neueAntworten,
+    rechte: rechteVon(n), ki: KI_INFO(), offene_punkte: offen, entwuerfe, neue_antworten: neueAntworten,
   });
 });
 
@@ -140,6 +145,15 @@ function quelleFuerAnzeige(t, nr) {
 app.post('/api/chat', nurAngemeldet, async (req, res) => {
   const frage = String(req.body?.frage || '').trim().slice(0, 2000);
   if (!frage) return res.status(400).json({ fehler: 'Bitte eine Frage eingeben.' });
+
+  // Live-Fragen (Termine, Urlaub, Büro, Vertretung, Angebote, Kunden) direkt aus den Taifun-Daten beantworten
+  const live = beantworteLive(frage, req.nutzer);
+  if (live) {
+    const liveId = Number(db.prepare(`INSERT INTO chat_verlauf (mitarbeiter_id, frage, antwort, quellen, beantwortet, modus) VALUES (?,?,?,'[]',1,'taifun')`)
+      .run(req.nutzer.id, frage, live.text).lastInsertRowid);
+    if (live.angebotsanfrage) benachrichtige('angebotsanfrage', { anfrage: angebotsanfrage(live.angebotsanfrage) });
+    return res.json({ id: liveId, antwort: live.text, beantwortet: true, quellen: [], modus: 'taifun', hinweis: null });
+  }
 
   // Kurzer Verlauf (letzte 30 Minuten) für Rückfragen wie „und seine Handynummer?“
   const verlauf = db.prepare(`SELECT frage, antwort FROM chat_verlauf WHERE mitarbeiter_id = ? AND erstellt > datetime('now', '-30 minutes')
@@ -201,6 +215,11 @@ app.post('/api/korrektur', nurAngemeldet, (req, res) => {
   const id = offeneFrage({ typ: 'korrektur', frage: text, kontext, nutzerId: req.nutzer.id });
   if (wissenId) db.prepare('UPDATE fragen SET wissen_id = ? WHERE id = ?').run(wissenId, id);
   res.json({ ok: true, id });
+});
+
+app.get('/api/meine-angebotsanfragen', nurAngemeldet, (req, res) => {
+  res.json(db.prepare(`SELECT a.id, a.kunde_text, a.beschreibung, a.status, a.taifun_nummer, a.rueckmeldung, a.erstellt, a.aktualisiert
+    FROM angebotsanfragen a WHERE a.erstellt_von = ? ORDER BY a.id DESC LIMIT 50`).all(req.nutzer.id));
 });
 
 app.get('/api/meine-fragen', nurAngemeldet, (req, res) => {
@@ -503,9 +522,11 @@ admin.post('/bereiche', (req, res) => {
 
 admin.get('/mitarbeiter', (_req, res) => {
   const liste = db.prepare(`SELECT id, vorname, nachname, position, abteilung, zustaendigkeiten, telefon, mobil, email, status, geprueft, quelle, extern_id,
-    login, rolle, zugang_aktiv, ausgeschieden_am FROM mitarbeiter ORDER BY status, nachname, vorname`).all();
+    login, rolle, zugang_aktiv, ausgeschieden_am, vertretung_id FROM mitarbeiter ORDER BY status, nachname, vorname`).all();
   const bereiche = db.prepare('SELECT * FROM mitarbeiter_bereiche').all();
-  res.json(liste.map((m) => ({ ...m, bereiche: bereiche.filter((b) => b.mitarbeiter_id === m.id).map((b) => b.bereich) })));
+  const rechte = db.prepare('SELECT * FROM mitarbeiter_rechte').all();
+  res.json(liste.map((m) => ({ ...m, bereiche: bereiche.filter((b) => b.mitarbeiter_id === m.id).map((b) => b.bereich),
+    rechte: rechte.filter((r) => r.mitarbeiter_id === m.id).map((r) => r.recht) })));
 });
 
 const MA_FELDER = ['vorname', 'nachname', 'position', 'abteilung', 'zustaendigkeiten', 'telefon', 'mobil', 'email', 'extern_id'];
@@ -546,6 +567,12 @@ function speichereMitarbeiter(req, id) {
         neuesPasswort = zufallsPasswort();
         db.prepare('UPDATE mitarbeiter SET passwort_hash = ?, passwort_aendern = 1 WHERE id = ?').run(hashePasswort(neuesPasswort), id);
       }
+    }
+    if (Array.isArray(b.rechte)) setzeRechte(id, b.rechte);
+    if (b.vertretung_id !== undefined) {
+      const v = b.vertretung_id ? Number(b.vertretung_id) : null;
+      if (v === id) throw Object.assign(new Error('Niemand kann sich selbst vertreten.'), { status: 400 });
+      db.prepare('UPDATE mitarbeiter SET vertretung_id = ? WHERE id = ?').run(v, id);
     }
     if (Array.isArray(b.bereiche)) {
       db.prepare('DELETE FROM mitarbeiter_bereiche WHERE mitarbeiter_id = ?').run(id);
@@ -628,6 +655,25 @@ admin.get('/export', async (req, res) => {
   res.send(puffer);
 });
 
+// Taifun: Stand der Abgleiche, Angebotsanfragen, Demo-Daten
+admin.get('/rechte', (_req, res) => res.json(RECHTE));
+admin.get('/taifun', (_req, res) => {
+  res.json({
+    ...abgleichStatus(),
+    demo_modus: process.env.DEMO_MODUS !== '0',
+    schnittstelle_aktiv: Boolean(process.env.API_SCHLUESSEL && process.env.API_SCHLUESSEL.length >= 16),
+    anfragen: db.prepare(`SELECT a.*, m.vorname || ' ' || m.nachname AS von FROM angebotsanfragen a LEFT JOIN mitarbeiter m ON m.id = a.erstellt_von
+      ORDER BY CASE a.status WHEN 'neu' THEN 0 WHEN 'in_arbeit' THEN 1 ELSE 2 END, a.id DESC LIMIT 100`).all(),
+  });
+});
+admin.post('/taifun/demo', (req, res) => {
+  if (process.env.DEMO_MODUS === '0') return res.status(400).json({ fehler: 'Im echten Betrieb (DEMO_MODUS=0) gibt es keine Demo-Daten.' });
+  const status = erzeugeDemoDaten();
+  protokolliere(req.nutzer.id, 'demo_daten_neu', {});
+  res.json(status);
+});
+admin.post('/angebotsanfragen/:id', (req, res) => res.json(aktualisiereAnfrage(req.params.id, req.body || {})));
+
 admin.get('/chats', (_req, res) => {
   res.json(db.prepare(`SELECT c.id, c.frage, c.beantwortet, c.bewertung, c.modus, c.erstellt, m.vorname || ' ' || m.nachname AS von
     FROM chat_verlauf c LEFT JOIN mitarbeiter m ON m.id = c.mitarbeiter_id ORDER BY c.id DESC LIMIT 200`).all());
@@ -638,6 +684,16 @@ app.use('/api/admin', admin);
 // =====================================================================
 // Schnittstelle für Automatisierungen (n8n, Taifun, Obsidian-Sync) – Header X-Api-Schluessel
 // =====================================================================
+function aktualisiereAnfrage(id, b) {
+  const a = db.prepare('SELECT * FROM angebotsanfragen WHERE id = ?').get(id);
+  if (!a) throw Object.assign(new Error('Anfrage nicht gefunden.'), { status: 404 });
+  const status = ['neu', 'in_arbeit', 'erstellt', 'abgelehnt'].includes(b.status) ? b.status : a.status;
+  db.prepare(`UPDATE angebotsanfragen SET status = ?, taifun_nummer = ?, rueckmeldung = ?, aktualisiert = datetime('now') WHERE id = ?`)
+    .run(status, String(b.taifun_nummer ?? a.taifun_nummer ?? ''), String(b.rueckmeldung ?? a.rueckmeldung ?? ''), a.id);
+  protokolliere(null, 'angebotsanfrage_aktualisiert', { id: a.id, status });
+  return { ok: true, id: a.id, status };
+}
+
 const api = express.Router();
 api.use(nurApiSchluessel);
 
@@ -645,7 +701,11 @@ api.use(nurApiSchluessel);
 api.post('/mitarbeiter', (req, res) => {
   const liste = req.body?.mitarbeiter;
   if (!Array.isArray(liste)) return res.status(400).json({ fehler: 'Feld "mitarbeiter" (Liste) fehlt.' });
-  res.json(gleicheMitarbeiterAb(liste, { quelle: req.body.quelle || 'Taifun', vollstaendig: Boolean(req.body.vollstaendig) }));
+  const bericht = gleicheMitarbeiterAb(liste, { quelle: req.body.quelle || 'Taifun', vollstaendig: Boolean(req.body.vollstaendig) });
+  bericht.vertretungen = setzeVertretungen(liste);
+  db.prepare(`INSERT INTO abgleiche (typ, zeit, anzahl, quelle) VALUES ('mitarbeiter', datetime('now'), ?, ?)
+    ON CONFLICT(typ) DO UPDATE SET zeit = excluded.zeit, anzahl = excluded.anzahl, quelle = excluded.quelle`).run(liste.length, req.body.quelle || 'Taifun');
+  res.json(bericht);
 });
 
 /** Obsidian-Notizen übernehmen: [{ordner, dateiname, inhalt}].
@@ -664,6 +724,30 @@ api.post('/notizen', (req, res) => {
   protokolliere(null, 'schnittstelle_notizen', { anzahl: ergebnis.length });
   res.json(ergebnis);
 });
+
+/** Termine aus Taifun. Mit von/bis werden nicht mehr gelieferte Termine in diesem Zeitraum gelöscht. */
+api.post('/termine', (req, res) => {
+  if (!Array.isArray(req.body?.termine)) return res.status(400).json({ fehler: 'Feld "termine" (Liste) fehlt.' });
+  res.json(gleicheTermineAb({ termine: req.body.termine, von: req.body.von, bis: req.body.bis }));
+});
+api.post('/abwesenheiten', (req, res) => {
+  if (!Array.isArray(req.body?.abwesenheiten)) return res.status(400).json({ fehler: 'Feld "abwesenheiten" (Liste) fehlt.' });
+  res.json(gleicheAbwesenheitenAb({ abwesenheiten: req.body.abwesenheiten, vollstaendig: Boolean(req.body.vollstaendig) }));
+});
+api.post('/kunden', (req, res) => {
+  if (!Array.isArray(req.body?.kunden)) return res.status(400).json({ fehler: 'Feld "kunden" (Liste) fehlt.' });
+  res.json(gleicheKundenAb({ kunden: req.body.kunden }));
+});
+api.post('/angebote', (req, res) => {
+  if (!Array.isArray(req.body?.angebote)) return res.status(400).json({ fehler: 'Feld "angebote" (Liste) fehlt.' });
+  res.json(gleicheAngeboteAb({ angebote: req.body.angebote }));
+});
+/** Angebotsanfragen abholen (n8n legt sie in Taifun an) und Rückmeldung geben. */
+api.get('/angebotsanfragen', (req, res) => {
+  const status = req.query.status || 'neu';
+  res.json(db.prepare('SELECT id FROM angebotsanfragen WHERE status = ? ORDER BY id').all(status).map((a) => angebotsanfrage(a.id)));
+});
+api.post('/angebotsanfragen/:id', (req, res) => res.json(aktualisiereAnfrage(req.params.id, req.body || {})));
 
 api.get('/offene-fragen', (_req, res) => {
   res.json(db.prepare(`SELECT id, typ, frage, kontext, anzahl, erstellt FROM fragen WHERE status = 'offen' ORDER BY id DESC`).all());

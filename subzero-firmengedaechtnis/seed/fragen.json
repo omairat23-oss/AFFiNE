@@ -28,5 +28,173 @@
   "bereich": "gf",
   "frage": "Obsidian-Gedächtnis importieren",
   "kontext": "Der Vault (Drive-Ordner „Obsidian-Gedaechtnis“) konnte bei der Einrichtung nicht automatisch gelesen werden, weil die n8n-Ausgaben für den Google-Drive-Zugang geschwärzt sind. Bitte die Markdown-Dateien unter Verwaltung → Import hochladen (freigegebene Notizen werden direkt übernommen, alle anderen als Entwurf) oder die n8n-Anbindung laut README einrichten."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Was mache ich mit Parkbelegen, Tankquittungen und anderen Auslagen?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wie melde ich mich krank, bei wem und bis wann muss die Krankmeldung vorliegen?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wie beantrage ich Urlaub und wer genehmigt ihn?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wie sind die regulären Arbeitszeiten im Büro und für Monteure?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wie und wo erfasse ich meine Arbeitszeit bzw. Stunden?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wie ist die Regelung für Überstunden?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Was mache ich bei einem Unfall oder Schaden mit dem Firmenwagen?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wer kümmert sich um die Firmenwagen (Werkstatt, Reifen, Tankkarte)?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Was mache ich, wenn mein Diensthandy oder Tablet kaputt ist oder verloren geht?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wo bekomme ich Arbeitskleidung und Schutzausrüstung?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wer im Büro ist zuständig für Rechnungen, Angebote und Terminplanung?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wer darf Kunden einen Termin zusagen?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wie gehe ich mit einer Kundenbeschwerde am Telefon um?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Wer ist für Reklamationen zuständig und wie läuft eine Reklamation ab?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wer ist unser Ansprechpartner bei Mitsubishi (Außendienst, Technik-Hotline)?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wer ist unser Ansprechpartner bei Daikin?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Bei welchem Großhändler bestellen wir Material und wie läuft eine Bestellung?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Was mache ich, wenn ich Werkzeug oder Material brauche?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wo finde ich Datenblätter und Montageanleitungen?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wie läuft ein Notdiensteinsatz ab und wo sehe ich, wer Bereitschaft hat?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Was muss auf den Servicebericht bzw. Monteurbericht?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wie dokumentiere ich Kältemittel (Nachfüllung, Rückgewinnung, Logbuch)?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Was mache ich, wenn ein Kunde vor Ort nach einem Preis fragt?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Was mache ich, wenn ich beim Kunden einen zusätzlichen Schaden oder Auftrag entdecke?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wie läuft die Übergabe einer neuen Anlage an den Kunden ab?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wie entsorgen wir Altgeräte, Altkältemittel und Verpackung?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "technik",
+  "frage": "Wo ist das Lager und wie komme ich an Material außerhalb der Bürozeiten?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
+ },
+ {
+  "typ": "frage",
+  "bereich": "allgemein",
+  "frage": "Welche Schulungen bzw. Sachkundenachweise brauche ich und wer organisiert sie?",
+  "kontext": "Startfrage – typische Mitarbeiterfrage. Kurz beantworten und den Haken „Ins Firmengedächtnis übernehmen“ setzen: dann beantwortet der Chat sie künftig selbst."
  }
 ]

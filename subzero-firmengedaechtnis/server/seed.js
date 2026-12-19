@@ -33,16 +33,18 @@ export async function erstbefuellung() {
       WHERE vorname='Bilal' AND nachname='Omairat'`).run(hashePasswort(adminPasswort), process.env.ADMIN_PASSWORT ? 0 : 1);
 
     if (demo) {
-      const zugang = (vorname, nachname, login, rolle, bereiche) => {
+      const zugang = (vorname, nachname, login, rolle, bereiche, rechte = ['abwesenheiten']) => {
         const m = db.prepare('SELECT id FROM mitarbeiter WHERE vorname = ? AND nachname = ?').get(vorname, nachname);
         if (!m) return;
         db.prepare(`UPDATE mitarbeiter SET login=?, rolle=?, zugang_aktiv=1, passwort_hash=? WHERE id=?`)
           .run(login, rolle, hashePasswort(demoPasswort), m.id);
         for (const b of bereiche) db.prepare('INSERT INTO mitarbeiter_bereiche (mitarbeiter_id, bereich) VALUES (?, ?)').run(m.id, b);
+        for (const r of rechte) db.prepare('INSERT INTO mitarbeiter_rechte (mitarbeiter_id, recht) VALUES (?, ?)').run(m.id, r);
       };
-      zugang('Muhammed', 'Erikli', 'muhammed.erikli', 'mitarbeiter', ['buero']);
-      zugang('Björn', 'Oberzier', 'bjoern.oberzier', 'redakteur', ['projekt', 'technik']);
-      zugang('Ensar', 'Karail', 'ensar.karail', 'mitarbeiter', ['technik']);
+      // Büro: sieht Termine aller, Kunden, Angebote und darf Angebote anfordern; Monteur: nur eigene Termine
+      zugang('Muhammed', 'Erikli', 'muhammed.erikli', 'mitarbeiter', ['buero'], ['abwesenheiten', 'termine_alle', 'kunden', 'angebote', 'angebote_erstellen']);
+      zugang('Björn', 'Oberzier', 'bjoern.oberzier', 'redakteur', ['projekt', 'technik'], ['abwesenheiten', 'termine_alle', 'kunden', 'angebote', 'angebote_betraege', 'angebote_erstellen']);
+      zugang('Ensar', 'Karail', 'ensar.karail', 'mitarbeiter', ['technik'], ['abwesenheiten']);
     }
 
     const admin = db.prepare(`SELECT id FROM mitarbeiter WHERE login='bilal.omairat'`).get();
@@ -84,7 +86,7 @@ export async function erstbefuellung() {
     '======================================',
     `Administrator (Geschäftsführung): Login "bilal.omairat"  Passwort: ${adminPasswort}`,
     process.env.ADMIN_PASSWORT ? '' : 'Das Passwort muss bei der ersten Anmeldung geändert werden.',
-    demo ? `Demo-Zugänge (Passwort "${demoPasswort}"): muhammed.erikli (Büro), bjoern.oberzier (Redakteur, Projekt+Technik), ensar.karail (Technik)` : '',
+    demo ? `Demo-Zugänge (Passwort "${demoPasswort}"): muhammed.erikli (Büro), bjoern.oberzier (Projektleitung/Redakteur), ensar.karail (Monteur)` : '',
     demo ? 'Für den echten Betrieb DEMO_MODUS=0 setzen und die Demo-Zugänge in der Verwaltung sperren.' : '',
     'Diese Datei nach dem Lesen löschen.',
   ].filter(Boolean).join('\n');
