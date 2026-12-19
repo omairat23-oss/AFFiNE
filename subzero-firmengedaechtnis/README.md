@@ -10,6 +10,8 @@ eigenen App ausgebaut werden. Die Schnittstelle (`/api/...`) bleibt dabei diesel
 
 ---
 
+**Für den echten Betrieb: siehe [INBETRIEBNAHME.md](INBETRIEBNAHME.md) (Schritt-für-Schritt-Checkliste).**
+
 ## 1. Starten
 
 Voraussetzung: [Node.js](https://nodejs.org) ab Version 22.13.
@@ -129,7 +131,9 @@ n8n-Webhook (JSON mit `ereignis`, `zeit`, `app` = Adresse aus `APP_URL` und den 
 
 ## 7. Betrieb
 
-* **Daten**: alles in `data/` (SQLite-Datenbank `gedaechtnis.db` + Ordner `dokumente/`). Diesen Ordner täglich sichern.
+* **Daten**: alles in `data/` (SQLite-Datenbank `gedaechtnis.db` + Ordner `dokumente/`). Die App legt täglich eine Kopie der
+  Datenbank in `data/sicherungen/` ab (14 Tage, `npm run sicherung` für sofort). Den Ordner `data/` zusätzlich außer Haus sichern.
+* **Docker**: `docker compose up -d` startet App + Caddy mit automatischem HTTPS (Domain in `.env` als `DOMAIN`).
 * **Hosting**: Jeder kleine Server oder NAS mit Node.js reicht, z. B. ein VPS oder ein Rechner im Büro. Für den Zugriff von
   unterwegs hinter einen HTTPS-Proxy (Caddy, nginx) stellen und `COOKIE_SECURE=1` setzen. Nicht ohne HTTPS ins Internet stellen.
 * **Sicherheit**: Passwörter verschlüsselt (scrypt), Sitzungs-Cookies httpOnly, Login-Sperre nach 10 Fehlversuchen,

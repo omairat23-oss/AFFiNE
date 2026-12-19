@@ -15,6 +15,7 @@ import { suche, indexiereWissen, indexiereDokument, indexiereMitarbeiter, normal
 import { beantworte, KI_INFO } from './ki.js';
 import { textAusDatei, importiereNotiz, wissenAlsMarkdown, leseCsv, gleicheMitarbeiterAb } from './importer.js';
 import { erstbefuellungNoetig, erstbefuellung } from './seed.js';
+import { starteAutomatischeSicherung } from './sicherung.js';
 
 if (await erstbefuellungNoetig()) await erstbefuellung();
 
@@ -673,6 +674,10 @@ app.use('/api/schnittstelle', api);
 // =====================================================================
 // Oberfläche
 // =====================================================================
+// Lebenszeichen für Überwachung/Docker (ohne Daten)
+app.get('/api/status', (_req, res) => res.json({ ok: true }));
+
+app.use('/vorlagen', express.static(path.join(ROOT, 'seed/vorlagen')));
 app.use(express.static(path.join(ROOT, 'public'), { index: 'index.html', maxAge: '1h' }));
 app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(ROOT, 'public/index.html')));
 
@@ -683,6 +688,7 @@ app.use((err, _req, res, _next) => {
 });
 
 const PORT = Number(process.env.PORT ?? 3000);
+starteAutomatischeSicherung();
 const server = app.listen(PORT, () => {
   const ki = KI_INFO();
   console.log(`SUB ZERO Firmengedächtnis läuft auf http://localhost:${server.address().port}  (KI: ${ki.aktiv ? ki.modell : 'aus – Suchmodus'})`);

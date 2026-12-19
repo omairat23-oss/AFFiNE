@@ -678,7 +678,7 @@ async function vImport(el) {
     </div>
     <div class="karte formular" style="margin-top:1rem">
       <h2 style="margin-top:0">Mitarbeiterliste abgleichen (CSV, z. B. Export aus Taifun)</h2>
-      <p class="leise">Spalten (Kopfzeile, Trennzeichen ; oder ,): <code>vorname; nachname; position; abteilung; telefon; mobil; email; personalnummer; zustaendigkeiten</code>. Neue Personen werden angelegt (ohne Zugang), Änderungen übernommen.</p>
+      <p class="leise">Spalten (Kopfzeile, Trennzeichen ; oder ,): <code>vorname; nachname; position; abteilung; telefon; mobil; email; personalnummer; zustaendigkeiten</code>. Neue Personen werden angelegt (ohne Zugang), Änderungen übernommen. <a href="/vorlagen/Mitarbeiterliste-Vorlage.csv" download>Vorlage herunterladen</a></p>
       <label>CSV-Datei<input type="file" id="csvdatei" accept=".csv,text/csv"></label>
       <label>Quelle<input id="csvquelle" value="Taifun"></label>
       <label class="haken"><input type="checkbox" id="csvvoll"> Liste ist vollständig – wer aus dieser Quelle fehlt, gilt als ausgeschieden (Zugang wird gesperrt)</label>

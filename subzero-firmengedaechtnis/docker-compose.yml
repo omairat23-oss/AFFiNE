@@ -1,0 +1,27 @@
+# Betrieb mit automatischem HTTPS (Let's Encrypt über Caddy).
+# Vorher: DNS-Eintrag (z. B. wissen.subzero-kaelte.de) auf die Server-IP zeigen lassen,
+# in .env DOMAIN=wissen.subzero-kaelte.de setzen, dann:  docker compose up -d
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /daten
+      PORT: "3000"
+      COOKIE_SECURE: "1"
+      APP_URL: https://${DOMAIN}
+    volumes:
+      - ./data:/daten
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_daten:/data
+    depends_on: [app]
+volumes:
+  caddy_daten:
