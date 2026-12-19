@@ -1,0 +1,32 @@
+[
+ {
+  "typ": "widerspruch",
+  "bereich": "allgemein",
+  "frage": "Notdienstnummer: Endet sie auf …444 80 oder …444 8?",
+  "kontext": "Kontaktseite, Notdienst-Seite und Firmen-Infoblatt: 02203 3680444 80. E-Mail-Signaturen (Bilal, Björn, Muhammed, Stand 18.12.2026): „24-Std. Notdienst: 02203 3680444 8“. Bitte richtige Nummer bestätigen und ggf. Signaturen anpassen."
+ },
+ {
+  "typ": "widerspruch",
+  "bereich": "allgemein",
+  "frage": "Einzugsgebiet: Welche Formulierung ist verbindlich?",
+  "kontext": "Firmen-Infoblatt: ganz NRW + Rhein-Sieg-Kreis, Zuschläge ab ca. 100 km. Webseite: „NRW und Rheinland-Pfalz“, Karriere-Seite: „200 km Umkreis von Köln“."
+ },
+ {
+  "typ": "hinweis",
+  "bereich": "gf",
+  "frage": "Telefonbuch prüfen: 30 Mitarbeiter wurden von der Webseite übernommen",
+  "kontext": "Bitte unter Verwaltung → Mitarbeiter prüfen: Wer ist ausgeschieden, wer fehlt? Auffällig: Die Notdienst-Seite nennt zusätzlich Tobias Rehse, Enes Eroglu und Apilash Amalaratna, die auf „Über uns“ fehlen; bei Richard Dietrich steht im Bildtext „Tobias Rehse“. Durchwahlen und Diensthandys fehlen bei allen außer Bilal, Björn und Muhammed. Nach der Prüfung je Person „geprüft“ setzen."
+ },
+ {
+  "typ": "hinweis",
+  "bereich": "gf",
+  "frage": "7 Vorlagen warten auf Ihre Ergänzung (Parkbelege, Krankmeldung, Urlaub, Datenblätter, Hersteller-Ansprechpartner, Zuständigkeiten)",
+  "kontext": "Unter Verwaltung → Freigaben die Platzhalter [BITTE ERGÄNZEN] ausfüllen und freigeben. Erst danach beantwortet der Chatbot diese Fragen."
+ },
+ {
+  "typ": "hinweis",
+  "bereich": "gf",
+  "frage": "Obsidian-Gedächtnis importieren",
+  "kontext": "Der Vault (Drive-Ordner „Obsidian-Gedaechtnis“) konnte bei der Einrichtung nicht automatisch gelesen werden, weil die n8n-Ausgaben für den Google-Drive-Zugang geschwärzt sind. Bitte die Markdown-Dateien unter Verwaltung → Import hochladen (freigegebene Notizen werden direkt übernommen, alle anderen als Entwurf) oder die n8n-Anbindung laut README einrichten."
+ }
+]

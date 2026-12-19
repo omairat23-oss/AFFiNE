@@ -1,0 +1,27 @@
+[
+ {
+  "schluessel": "allgemein",
+  "name": "Allgemein (alle Mitarbeiter)",
+  "beschreibung": "Firmendaten, Telefonbuch, allgemeine Abläufe"
+ },
+ {
+  "schluessel": "buero",
+  "name": "Büro & Verwaltung",
+  "beschreibung": "Kunden, Rechnungen, Konditionen, Büroabläufe"
+ },
+ {
+  "schluessel": "technik",
+  "name": "Technik & Montage",
+  "beschreibung": "Datenblätter, Montage, Wartung, Fachwissen"
+ },
+ {
+  "schluessel": "projekt",
+  "name": "Projekt- & Bauleitung",
+  "beschreibung": "Aufträge, Projekte, Ausschreibungen"
+ },
+ {
+  "schluessel": "gf",
+  "name": "Geschäftsführung",
+  "beschreibung": "nur für die Geschäftsführung"
+ }
+]

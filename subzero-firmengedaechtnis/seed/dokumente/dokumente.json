@@ -1,0 +1,10 @@
+{
+  "FAQ-Klimaanlagen-Webseite.txt": {
+    "titel": "Fragen & Antworten zu Klimaanlagen (Webseiten-Text)",
+    "beschreibung": "Vollständiger FAQ-Text der Webseite – hilfreich für Kundengespräche.",
+    "kategorie": "Kundeninformation",
+    "bereich": "allgemein",
+    "mime": "text/plain; charset=utf-8",
+    "tags": "faq, klimaanlage, kundenfragen"
+  }
+}

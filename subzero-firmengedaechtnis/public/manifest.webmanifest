@@ -1,0 +1,11 @@
+{
+  "name": "SUB ZERO Firmengedächtnis",
+  "short_name": "Firmengedächtnis",
+  "description": "Interne Fragen & Antworten, Dokumente und Telefonbuch der SUB ZERO Kälte Klima GmbH",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#0f1c2d",
+  "lang": "de",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

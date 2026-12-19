@@ -1,0 +1,302 @@
+[
+ {
+  "vorname": "Bilal",
+  "nachname": "Omairat",
+  "position": "Geschäftsführer",
+  "abteilung": "Geschäftsführung",
+  "telefon": "02203 368 0 444 10",
+  "email": "bilal.omairat@subzero-kaelte.de",
+  "geprueft": 1,
+  "quelle": "Webseite + E-Mail-Signatur 12/2026"
+ },
+ {
+  "vorname": "Björn",
+  "nachname": "Oberzier",
+  "position": "Projektleiter Klimatechnik",
+  "abteilung": "Projektleitung",
+  "telefon": "02203 368 0 444 11",
+  "email": "b.oberzier@subzero-kaelte.de",
+  "geprueft": 1,
+  "quelle": "Webseite + E-Mail-Signatur 12/2026"
+ },
+ {
+  "vorname": "Muhammed",
+  "nachname": "Erikli",
+  "position": "Kaufmann für Büromanagement",
+  "abteilung": "Büro",
+  "telefon": "02203 368 0 444 12",
+  "email": "muhammed.erikli@subzero-kaelte.de",
+  "geprueft": 1,
+  "quelle": "Webseite + E-Mail-Signatur 12/2026"
+ },
+ {
+  "vorname": "Melanie",
+  "nachname": "Schwarz",
+  "position": "Sachbearbeiterin Forderungsmanagement",
+  "abteilung": "Büro",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Ilyas",
+  "nachname": "Gillen",
+  "position": "Kaufmann für Büromanagement",
+  "abteilung": "Büro",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Arhan",
+  "nachname": "Hardal",
+  "position": "Kaufmann für Büromanagement",
+  "abteilung": "Büro",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Alexander",
+  "nachname": "Werle",
+  "position": "Kälteanlagenbauermeister",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Blerim",
+  "nachname": "Franca",
+  "position": "Bauleiter für Kälte- und Klimaanlagen",
+  "abteilung": "Projektleitung",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Ensar",
+  "nachname": "Karail",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Richard",
+  "nachname": "Cirkov",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Niko",
+  "nachname": "Al Nikenich",
+  "position": "Mechatroniker für Kältetechnik (Servicetechniker)",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Artur",
+  "nachname": "Cirkov",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Salem",
+  "nachname": "Hajdar",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Divine",
+  "nachname": "Uchie",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Richard",
+  "nachname": "Dietrich",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Ardit",
+  "nachname": "Munishi",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Endrit",
+  "nachname": "Munishi",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Arek",
+  "nachname": "Baginski",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Saad",
+  "nachname": "Omairat",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Amin",
+  "nachname": "Zarhouni",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Siyar",
+  "nachname": "Bayanay",
+  "position": "Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Oleksander",
+  "nachname": "Donichu",
+  "position": "Klimaanlagen-Installateur",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Roman",
+  "nachname": "Kryvoshapov",
+  "position": "Klimaanlagen-Installateur",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Hussein",
+  "nachname": "Adnan",
+  "position": "Bauhelfer",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Chadi",
+  "nachname": "El Chehade Ibrahim",
+  "position": "Auszubildender Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Enes",
+  "nachname": "Arda",
+  "position": "Auszubildender Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Yusuf",
+  "nachname": "Demiraslan",
+  "position": "Auszubildender Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Berke",
+  "nachname": "Bekir",
+  "position": "Auszubildender Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Yusuf",
+  "nachname": "Özcan",
+  "position": "Auszubildender Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ },
+ {
+  "vorname": "Damian",
+  "nachname": "Potocki",
+  "position": "Auszubildender Mechatroniker für Kältetechnik",
+  "abteilung": "Technik",
+  "telefon": "",
+  "email": "",
+  "geprueft": 0,
+  "quelle": "Webseite"
+ }
+]

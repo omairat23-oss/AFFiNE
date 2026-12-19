@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SUB ZERO Firmengedächtnis</title>
+  <meta name="theme-color" content="#0f1c2d">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Anmeldung -->
+  <section id="anmeldung" class="anmeldung" hidden>
+    <form id="anmeldeformular" class="karte anmeldekarte">
+      <div class="marke gross"><span class="marke-zeichen">❄</span><div><b>SUB ZERO</b><small>Firmengedächtnis</small></div></div>
+      <label>Login<input name="login" autocomplete="username" required placeholder="vorname.nachname"></label>
+      <label>Passwort<input name="passwort" type="password" autocomplete="current-password" required></label>
+      <button class="knopf primaer" type="submit">Anmelden</button>
+      <p class="fehler" id="anmeldefehler" role="alert"></p>
+      <p class="leise">Kein Zugang? Bitte bei der Geschäftsführung melden.</p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <header class="kopf">
+      <a class="marke" href="#/fragen"><span class="marke-zeichen">❄</span><div><b>SUB ZERO</b><small>Firmengedächtnis</small></div></a>
+      <nav class="navigation" id="navigation">
+        <a href="#/fragen" data-seite="fragen"><span>💬</span>Fragen</a>
+        <a href="#/wissen" data-seite="wissen"><span>📚</span>Wissen</a>
+        <a href="#/dokumente" data-seite="dokumente"><span>📄</span>Dokumente</a>
+        <a href="#/team" data-seite="team"><span>📞</span>Team</a>
+        <a href="#/meine" data-seite="meine"><span>📨</span>Meine Fragen<i class="zaehler" id="zaehler-meine" hidden></i></a>
+        <a href="#/verwaltung" data-seite="verwaltung" id="nav-verwaltung" hidden><span>⚙️</span>Verwaltung<i class="zaehler" id="zaehler-verwaltung" hidden></i></a>
+      </nav>
+      <div class="nutzer">
+        <button class="knopf leicht" id="nutzerknopf" aria-haspopup="true"></button>
+        <div class="menue" id="nutzermenue" hidden>
+          <div class="leise" id="nutzerinfo"></div>
+          <button class="knopf leicht" id="passwortknopf">Passwort ändern</button>
+          <button class="knopf leicht" id="abmeldeknopf">Abmelden</button>
+        </div>
+      </div>
+    </header>
+    <main id="inhalt" class="inhalt"></main>
+  </div>
+
+  <div id="dialog-huelle" class="dialog-huelle" hidden><div class="dialog karte" id="dialog" role="dialog" aria-modal="true"></div></div>
+  <div id="meldung" class="meldung" role="status" hidden></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
