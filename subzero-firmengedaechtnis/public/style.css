@@ -91,7 +91,8 @@ textarea { min-height: 7rem; resize: vertical; }
 .quellen { display: grid; gap: .4rem; margin-top: .8rem; }
 .quelle { display: flex; gap: .6rem; align-items: flex-start; border: 1px solid var(--linie); border-radius: 10px; padding: .45rem .6rem; background: var(--hell); cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
 .quelle:hover { border-color: var(--blau); }
-.quelle .nr { background: var(--navy); color: #fff; border-radius: 6px; font-size: .75rem; padding: .1rem .4rem; flex: none; }
+.quelle .nr { font-size: 1rem; flex: none; }
+.quellen-titel { font-size: .8rem; }
 .quelle small { display: block; color: var(--leise); }
 .aktionen { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .6rem; }
 .eingabe { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--hell) 30%); padding: 1rem 0 .5rem; }

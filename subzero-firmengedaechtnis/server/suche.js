@@ -30,7 +30,8 @@ const STOPPWOERTER = new Set(
   unter nach vor seit bis um ohne gegen durch zwischen so sehr man mache machen macht tun tue finde finden findet suche suchen such raus heraus
   hier dort da dazu davon damit etwas alles jemand jeder jede jedes nicht nichts gerne gern hallo hi danke frage fragen sagen sag weiss weisst
   wissen brauche brauchen benoetige benotige zeig zeige zeigen gib nenn nenne nennen einmal bitte infos info information informationen
-  lautet lauten heisst heissen steht stehen gilt gelten ganz genau eigentlich gerade immer wieder kurz schnell unsere unser verbauen verbaut nutzen benutzen arbeiten`
+  lautet lauten heisst heissen steht stehen gilt gelten ganz genau eigentlich gerade immer wieder kurz schnell unsere unser verbauen verbaut nutzen benutzen arbeiten
+  schicke schicken schickt sende senden sendet schreibe schreiben bekomme bekommen kriege kriegen erreiche erreichen hin her`
     .split(/\s+/)
 );
 // Stoppwörter genauso normalisieren wie die Fragen ("verbauen" -> "verbaun").
@@ -69,7 +70,7 @@ function woerter(text) {
 
 /** Kurze Begriffe (z. B. "au") exakt suchen, längere als Wortanfang. */
 const fts = (t) => (t.length >= 4 ? `${t}*` : t);
-const passtWort = (term, wort) => (term.length >= 4 ? wort.startsWith(term) : wort === term);
+export const passtWort = (term, wort) => (term.length >= 4 ? wort.startsWith(term) : wort === term);
 
 /** Passt ein Wortstamm aus der Frage zu einem Synonym-Eintrag? Kurze Einträge (z. B. "au") nur exakt. */
 function passtZuSynonym(s, eintrag) {
@@ -99,7 +100,7 @@ export function baueAbfrage(frage) {
 }
 
 /** Kernbegriffe einer Frage, je mit den Suchbegriffen (Stamm + Synonyme). */
-function kernbegriffe(frage) {
+export function kernbegriffe(frage) {
   return [...new Set(woerter(frage).map(stamm).filter((s) => s.length >= 2))].map((s) => {
     const terme = new Set([s]);
     for (const gruppe of synonymGruppen) {

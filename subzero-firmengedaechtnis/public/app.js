@@ -172,8 +172,8 @@ function seiteFragen() {
       <div class="verlauf" id="verlauf">
         <div class="willkommen" id="willkommen">
           <h1>Hallo ${esc(ich.vorname)}, was möchten Sie wissen?</h1>
-          <p class="leise">Ich antworte nur mit Informationen, die von der Geschäftsführung freigegeben sind – mit Quellenangabe.<br>
-          Weiß ich etwas nicht, leite ich die Frage weiter.</p>
+          <p class="leise">Fragen Sie einfach drauflos – wie bei einem Kollegen im Büro.<br>
+          Ich antworte nur mit dem, was die Geschäftsführung freigegeben hat. Weiß ich etwas nicht, gebe ich die Frage weiter.</p>
           <div class="vorschlaege">${BEISPIELE.map((b) => `<button class="knopf" data-beispiel="${esc(b)}">${esc(b)}</button>`).join('')}</div>
           ${ich.ki.aktiv ? '' : '<p class="leise" style="margin-top:1rem">Hinweis: Die KI ist nicht eingerichtet – es werden passende Textstellen angezeigt (Suchmodus).</p>'}
         </div>
@@ -226,11 +226,10 @@ function antwortElement(a) {
   el.className = 'nachricht bot' + (a.beantwortet ? '' : ' offen');
   el.innerHTML = `${markdown(a.antwort)}
     ${a.hinweis ? `<div class="hinweisbox">${esc(a.hinweis)}</div>` : ''}
-    ${!a.beantwortet ? '<div class="hinweisbox">📨 An die Geschäftsführung weitergeleitet. Die Antwort finden Sie später unter „Meine Fragen“.</div>' : ''}
-    ${a.quellen.length ? `<div class="quellen">${a.quellen.map((q) => `
+    ${a.quellen.length ? `<div class="quellen"><span class="leise quellen-titel">Mehr dazu:</span>${a.quellen.map((q) => `
       <button class="quelle" data-typ="${q.typ}" data-id="${q.id}">
-        <span class="nr">${q.nr}</span>
-        <span><b>${esc(q.titel)}</b><small>${q.typ === 'dokument' ? `📄 ${esc(q.dateiname || '')} – herunterladen` : q.typ === 'mitarbeiter' ? '📞 Telefonbuch' : '📚 Wissenseintrag öffnen'}</small></span>
+        <span class="nr">${q.typ === 'dokument' ? '📄' : q.typ === 'mitarbeiter' ? '📞' : '📚'}</span>
+        <span><b>${esc(q.titel)}</b><small>${q.typ === 'dokument' ? `${esc(q.dateiname || '')} – herunterladen` : q.typ === 'mitarbeiter' ? 'im Telefonbuch' : 'ganzen Eintrag lesen'}</small></span>
       </button>`).join('')}</div>` : ''}
     <div class="aktionen">
       <button class="knopf klein leicht" data-bew="1" title="Hilfreich">👍</button>

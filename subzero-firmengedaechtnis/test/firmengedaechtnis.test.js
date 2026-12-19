@@ -59,6 +59,7 @@ test('Chat findet Telefonnummern von Mitarbeitern', async () => {
   const r = await ma('/api/chat', { method: 'POST', body: { frage: 'Durchwahl von Björn Oberzier' } });
   assert.equal(r.daten.beantwortet, true);
   assert.match(r.daten.antwort, /444 11/);
+  assert.doesNotMatch(r.daten.antwort, /gefunden/i);
 });
 
 test('Entwürfe werden im Chat nicht verwendet, Frage geht an die GF', async () => {
