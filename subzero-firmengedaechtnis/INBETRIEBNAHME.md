@@ -3,6 +3,22 @@
 Von der Demo zum echten Betrieb. Die Schritte 1–3 machen Sie bzw. Ihr IT-Dienstleister einmalig,
 4–7 sind Inhalte, die nur die Geschäftsführung kennt.
 
+
+## Schnellweg: IONOS-Server (VPS)
+
+1. Bei IONOS einen **VPS mit Ubuntu 24.04** bestellen (kleinste Größe mit 2 GB RAM reicht). Root-Passwort und IP-Adresse stehen danach im IONOS-Kundenbereich unter „Server & Cloud“.
+2. In IONOS unter „Netzwerk → Firewall-Richtlinien“ die Ports **80 und 443 (TCP)** freigeben (22 ist meist schon frei).
+3. Am Windows-PC die Eingabeaufforderung öffnen (Windows-Taste, `cmd`) und die ZIP-Datei hochladen:
+   `scp %USERPROFILE%\Downloads\subzero-firmengedaechtnis.zip root@SERVER-IP:/root/`
+4. Auf den Server verbinden: `ssh root@SERVER-IP`, dann:
+   `apt-get update && apt-get install -y unzip && unzip -o subzero-firmengedaechtnis.zip && bash subzero-firmengedaechtnis/scripts/server-einrichten.sh`
+5. Am Ende stehen die Adresse (zunächst `https://<IP>.sslip.io`) und Ihr Erstzugang auf dem Bildschirm.
+
+Eigene Adresse später: Beim Domain-Anbieter einen **A-Eintrag** `wissen` → Server-IP anlegen, dann auf dem Server
+`bash subzero-firmengedaechtnis/scripts/server-einrichten.sh wissen.subzero-kaelte.de` ausführen.
+
+Update: neue ZIP hochladen, Schritt 4 wiederholen. Daten und Einstellungen bleiben erhalten.
+
 ## 1. Server bereitstellen
 
 Einer von beiden Wegen:
