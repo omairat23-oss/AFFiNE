@@ -36,3 +36,19 @@ Beim Weitermachen zuerst diese Datei lesen. Deutsch, Sie-Form, kurz, immer nur e
 - Vorlagen mit [BITTE ERGÄNZEN] ausfüllen; Notdienstnummer und Einzugsgebiet klären
 - Vor echtem Start: Demo-Einträge entfernen, `DEMO_MODUS=0`, Demo-Zugänge sperren
 - Optional: Adresse wissen.subzero-kaelte.de (DNS A-Eintrag `wissen` → 31.70.205.222)
+
+## Neuer Wunsch (21.12.2026): Sicherheits-Aufbau mit getrennten Rollen + „CFO“
+Bilals Idee: mehrere KIs mit getrennten Rechten, damit niemand unnötig an Daten kommt.
+Vorgeschlagene Umsetzung (noch nicht gebaut, erst nach dem KI-Update):
+1. **Frage-KI (Empfang):** spricht mit den Mitarbeitern. Hat KEINEN Zugriff auf die Datenbank, nur auf die Antwort,
+   die sie vom Lese-Dienst bekommt.
+2. **Lese-Dienst (Archiv):** liest die Datenbank, nur lesend. Prüft per festem Programmcode (nicht per KI),
+   welche Bereiche der fragende Mitarbeiter sehen darf, und gibt nur passende, freigegebene Textstellen heraus.
+   Rechteprüfung bewusst als Code, weil eine KI sich durch geschickte Fragen überreden lassen kann.
+3. **Schreiben nur über Freigabe:** Neues Wissen (Recherche, Interview, Taifun) entsteht nur als Entwurf;
+   übernommen wird es erst nach Freigabe durch einen Menschen in der Verwaltung.
+4. **CFO-KI (Kostenwächter):** Kostenbremse fest im Code (5 €/Mitarbeiter/Monat, Gesamtlimit in Anthropic-Konsole);
+   dazu ein wöchentlicher/monatlicher Bericht: Kosten, Anteil Antworten aus dem Archiv vs. neue Recherchen,
+   die häufigsten recherchierten Fragen als Vorschlag „freigeben → künftig kostenlos“.
+   Ziel: Recherche-Anteil sinkt über die Jahre gegen null.
+Voraussetzung: KI-Update-Code muss erst im Repository liegen (siehe oben, Punkt 1).
