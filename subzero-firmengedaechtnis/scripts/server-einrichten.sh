@@ -17,7 +17,12 @@ ORDNER="$(pwd)"
 echo "==> 1/6 Pakete installieren (Docker, Firewall)"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq docker.io docker-compose-v2 ufw curl openssl >/dev/null
+apt-get install -y -qq ufw curl openssl >/dev/null
+if docker compose version >/dev/null 2>&1; then
+  echo "    Docker ist bereits installiert – wird weiterverwendet"
+else
+  apt-get install -y -qq docker.io docker-compose-v2 >/dev/null
+fi
 systemctl enable --now docker >/dev/null
 
 echo "==> 2/6 Adresse bestimmen"
