@@ -11,7 +11,7 @@ Von der Demo zum echten Betrieb. Die Schritte 1–3 machen Sie bzw. Ihr IT-Diens
 3. Am Windows-PC die Eingabeaufforderung öffnen (Windows-Taste, `cmd`) und die ZIP-Datei hochladen:
    `scp %USERPROFILE%\Downloads\subzero-firmengedaechtnis.zip root@SERVER-IP:/root/`
 4. Auf den Server verbinden: `ssh root@SERVER-IP`, dann:
-   `apt-get update && apt-get install -y unzip && unzip -o subzero-firmengedaechtnis.zip && bash subzero-firmengedaechtnis/scripts/server-einrichten.sh`
+   `apt-get update && apt-get install -y unzip && unzip -o subzero-firmengedaechtnis.zip && sed -i 's/\r$//' subzero-firmengedaechtnis/scripts/server-einrichten.sh && bash subzero-firmengedaechtnis/scripts/server-einrichten.sh`
 5. Am Ende stehen die Adresse (zunächst `https://<IP>.sslip.io`) und Ihr Erstzugang auf dem Bildschirm.
 
 Eigene Adresse später: Beim Domain-Anbieter einen **A-Eintrag** `wissen` → Server-IP anlegen, dann auf dem Server

@@ -10,6 +10,8 @@ set -euo pipefail
 
 if [ "$(id -u)" -ne 0 ]; then echo "Bitte als root ausführen (sudo bash scripts/server-einrichten.sh)"; exit 1; fi
 cd "$(dirname "$0")/.."
+# Falls die Dateien mit Windows-Zeilenenden angekommen sind (CRLF), bereinigen
+if grep -q $'\r' Caddyfile .env.example 2>/dev/null; then sed -i 's/\r$//' Caddyfile .env.example; fi
 ORDNER="$(pwd)"
 
 echo "==> 1/6 Pakete installieren (Docker, Firewall)"
@@ -49,10 +51,16 @@ echo "==> 6/6 Firmengedächtnis bauen und starten (dauert beim ersten Mal 2–3 
 docker compose up -d --build
 
 echo -n "    Warte auf Start "
+GESTARTET=0
 for i in $(seq 1 60); do
-  if docker compose exec -T app wget -qO- http://127.0.0.1:3000/api/status >/dev/null 2>&1; then echo " ok"; break; fi
+  if docker compose exec -T app wget -qO- http://127.0.0.1:3000/api/status >/dev/null 2>&1; then echo " ok"; GESTARTET=1; break; fi
   echo -n "."; sleep 2
 done
+if [ "$GESTARTET" -ne 1 ]; then
+  echo " FEHLER: Das Firmengedächtnis antwortet nicht. Letzte Meldungen:"
+  docker compose logs --tail 40 app
+  exit 1
+fi
 
 # Tägliche Sicherung zusätzlich als Archiv außerhalb des Containers (03:30 Uhr, 30 Tage)
 cat > /etc/cron.d/firmengedaechtnis <<EOF
