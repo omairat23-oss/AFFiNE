@@ -2,12 +2,17 @@
 
 Beim Weitermachen zuerst diese Datei lesen. Deutsch, Sie-Form, kurz, immer nur ein Schritt.
 
+## ACHTUNG: Repository ist ÖFFENTLICH
+Keine IPs, Mitarbeiterdaten, Interview-Inhalte oder Passwörter hier ablegen. Demo-Passwörter stehen öffentlich in README/seed.js
+→ Demo-Zugänge auf dem Server sperren oder Repository auf privat stellen (Entscheidung Bilal).
+Interview-Ergebnisse liegen nur lokal (Ordner `privat/`, per .gitignore ausgeschlossen) und gehen direkt auf den Server.
+
 ## Was läuft
-- Server: IONOS VPS „My VPS“, Vertrag 114974513, Ubuntu 24.04, IP 31.70.205.222
-- Adresse: https://31-70-205-222.sslip.io – läuft, Anmeldung `bilal.omairat` mit eigenem Passwort
+- Server: IONOS VPS „My VPS“, Ubuntu 24.04 (IP und Adresse: siehe IONOS bzw. Lesezeichen – bewusst nicht hier, Repository ist öffentlich)
+- Firmengedächtnis läuft unter HTTPS, Anmeldung `bilal.omairat` mit eigenem Passwort
 - Demo-Modus AN (Demo-Zugänge aktiv → Adresse noch nicht weitergeben)
 - Firewall IONOS: TCP 22/80/443 offen. Tägliche Sicherung 03:30 auf dem Server + IONOS Backup (Acronis)
-- Klimatik-Server 82.165.101.68 NIE anfassen
+- Klimatik-Server (anderer IONOS-Vertrag) NIE anfassen
 
 ## Was heute schiefging (offen)
 1. **KI-Update nicht eingespielt.** Auf dem Server liegt nur die alte ZIP (145.422 Byte) ohne `scripts/ki-schluessel.sh`.
@@ -35,7 +40,7 @@ Beim Weitermachen zuerst diese Datei lesen. Deutsch, Sie-Form, kurz, immer nur e
 - Passwort der Backup-Konsole ändern; Screenshots mit Passwörtern löschen
 - Vorlagen mit [BITTE ERGÄNZEN] ausfüllen; Notdienstnummer und Einzugsgebiet klären
 - Vor echtem Start: Demo-Einträge entfernen, `DEMO_MODUS=0`, Demo-Zugänge sperren
-- Optional: Adresse wissen.subzero-kaelte.de (DNS A-Eintrag `wissen` → 31.70.205.222)
+- Optional: Adresse wissen.subzero-kaelte.de (DNS A-Eintrag `wissen` → Server-IP)
 
 ## Neuer Wunsch (21.12.2026): Sicherheits-Aufbau mit getrennten Rollen + „CFO“
 Bilals Idee: mehrere KIs mit getrennten Rechten, damit niemand unnötig an Daten kommt.
