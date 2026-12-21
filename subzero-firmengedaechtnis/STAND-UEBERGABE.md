@@ -1,0 +1,38 @@
+# Stand Firmengedächtnis – 21.12.2026, abends (hier morgen weitermachen)
+
+Beim Weitermachen zuerst diese Datei lesen. Deutsch, Sie-Form, kurz, immer nur ein Schritt.
+
+## Was läuft
+- Server: IONOS VPS „My VPS“, Vertrag 114974513, Ubuntu 24.04, IP 31.70.205.222
+- Adresse: https://31-70-205-222.sslip.io – läuft, Anmeldung `bilal.omairat` mit eigenem Passwort
+- Demo-Modus AN (Demo-Zugänge aktiv → Adresse noch nicht weitergeben)
+- Firewall IONOS: TCP 22/80/443 offen. Tägliche Sicherung 03:30 auf dem Server + IONOS Backup (Acronis)
+- Klimatik-Server 82.165.101.68 NIE anfassen
+
+## Was heute schiefging (offen)
+1. **KI-Update nicht eingespielt.** Auf dem Server liegt nur die alte ZIP (145.422 Byte) ohne `scripts/ki-schluessel.sh`.
+   Die KI-ZIP (Haiku 5.5, Internet-Recherche, Kostengrenze 5 €/Mitarbeiter) wurde in einem früheren Chat gebaut,
+   liegt aber NICHT im Repository und auf dem TSplus-Desktop nicht in „Downloads“.
+   → Morgen: KI-ZIP im alten Chat neu herunterladen, dort auf Branch `claude/pensive-knuth-ufhsdx` pushen lassen
+   – oder hier neu bauen. Ziel laut Bilal: erst Inhalte sammeln, dann alles als eine Einheit hochladen.
+2. **KI-Schlüssel war auf einem Screenshot sichtbar.** Bilal hat „gelöscht“ gemeldet.
+   → Morgen kurz bestätigen lassen: alter Schlüssel in console.anthropic.com gesperrt, neuer erstellt (nirgends eingefügt),
+   Screenshot gelöscht, auf dem Server `history -c && rm -f ~/.bash_history` ausgeführt.
+3. Hinweis für später: Schlüssel-Skript erst starten, auf die Abfrage warten, dann einfügen
+   (nicht an den Befehl anhängen).
+
+## Plan für morgen (in dieser Reihenfolge)
+1. Punkte 1 und 2 oben abschließen (KI-Update + Schlüssel).
+2. **Taifun-Schnittstelle** prüfen: Welche Taifun-Version/Module, gibt es eine API oder Export (CSV/ODBC),
+   Anbindung über n8n an `/api/schnittstelle/*` (Header `X-Api-Schluessel`, Wert in `.env` auf dem Server).
+   Siehe `TAIFUN.md`.
+3. **Interview** zum Befüllen (Bilal will per Sprache/Telefon, nicht viel lesen): Skill „firmengedaechtnis-interview“.
+   Themen: wer arbeitet im Büro / draußen, wer ist wofür zuständig, Durchwahlen/Diensthandys,
+   häufige Fragen und Antworten, Abläufe. Ergebnisse als Entwürfe, später gesammelt in die ZIP.
+4. Danach alles zusammen als eine ZIP hochladen (scp → ssh → server-einrichten.sh → ki-schluessel.sh).
+
+## Weitere offene Punkte (aus der Übergabe)
+- Passwort der Backup-Konsole ändern; Screenshots mit Passwörtern löschen
+- Vorlagen mit [BITTE ERGÄNZEN] ausfüllen; Notdienstnummer und Einzugsgebiet klären
+- Vor echtem Start: Demo-Einträge entfernen, `DEMO_MODUS=0`, Demo-Zugänge sperren
+- Optional: Adresse wissen.subzero-kaelte.de (DNS A-Eintrag `wissen` → 31.70.205.222)
